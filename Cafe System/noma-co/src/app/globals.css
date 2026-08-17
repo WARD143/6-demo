@@ -1,0 +1,44 @@
+:root {
+  /* Colors */
+  --deep-espresso: #211B17;
+  --warm-ivory: #F5F0E8;
+  --soft-stone: #E5DED2;
+  --burnt-terracotta: #A85F43;
+  --muted-olive: #68705E;
+  --rich-charcoal: #292725;
+  --muted-text: #777069;
+  
+  --background: var(--warm-ivory);
+  --foreground: var(--rich-charcoal);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ui), sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), serif;
+  margin: 0;
+  font-weight: 400;
+  color: var(--deep-espresso);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Customer {
+  id           String        @id @default(cuid())
+  name         String
+  email        String?
+  phone        String?
+  visitCount   Int           @default(0)
+  totalSpend   Float         @default(0)
+  reservations Reservation[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model MenuCategory {
+  id          String     @id @default(cuid())
+  name        String
+  description String?
+  items       MenuItem[]
+  order       Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model MenuItem {
+  id           String       @id @default(cuid())
+  name         String
+  description  String?
+  price        Float
+  image        String?
+  ingredients  String?
+  allergens    String?
+  isVegetarian Boolean      @default(false)
+  isBestseller Boolean      @default(false)
+  isAvailable  Boolean      @default(true)
+  categoryId   String
+  category     MenuCategory @relation(fields: [categoryId], references: [id])
+  orderItems   OrderItem[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Table {
+  id           String        @id @default(cuid())
+  number       String        @unique
+  seats        Int
+  status       String        @default("AVAILABLE") // AVAILABLE, RESERVED, OCCUPIED, MAINTENANCE
+  reservations Reservation[]
+  qrCodes      QRCode[]
+  orders       Order[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Reservation {
+  id              String   @id @default(cuid())
+  reservationCode String   @unique
+  date            DateTime
+  time            String
+  guestCount      Int
+  status          String   @default("PENDING") // PENDING, CONFIRMED, ARRIVED, COMPLETED, CANCELLED
+  specialRequest  String?
+  customerId      String
+  customer        Customer @relation(fields: [customerId], references: [id])
+  tableId         String?
+  table           Table?   @relation(fields: [tableId], references: [id])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model QRCode {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  location    String
+  tableId     String?
+  table       Table?   @relation(fields: [tableId], references: [id])
+  destination String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  tokenNumber String      @unique
+  status      String      @default("PENDING") // PENDING, PREPARING, READY, SERVED, CANCELLED
+  totalAmount Float
+  tableId     String?
+  table       Table?      @relation(fields: [tableId], references: [id])
+  items       OrderItem[]
+  invoice     Invoice?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  quantity   Int
+  price      Float
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id])
+  menuItemId String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+  createdAt  DateTime @default(now())
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  invoiceNumber String   @unique
+  orderId       String   @unique
+  order         Order    @relation(fields: [orderId], references: [id])
+  subtotal      Float
+  taxAmount     Float
+  totalAmount   Float
+  paymentStatus String   @default("PAID")
+  paymentMethod String   @default("ONLINE")
+  createdAt     DateTime @default(now())
+}

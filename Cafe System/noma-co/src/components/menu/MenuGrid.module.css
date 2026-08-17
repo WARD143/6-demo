@@ -1,0 +1,132 @@
+.menuContainer {
+  width: 100%;
+}
+
+.filterBar {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.filterBtn {
+  background: none;
+  border: none;
+  font-family: var(--font-ui), sans-serif;
+  font-size: 1rem;
+  color: var(--muted-text);
+  cursor: pointer;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.filterBtn:hover {
+  color: var(--deep-espresso);
+}
+
+.filterBtn.active {
+  color: var(--burnt-terracotta);
+  border-bottom-color: var(--burnt-terracotta);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+}
+
+.menuCard {
+  border-bottom: 1px solid var(--soft-stone);
+  padding-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.itemName {
+  font-family: var(--font-display), serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--deep-espresso);
+}
+
+.itemPrice {
+  font-family: var(--font-utility), monospace;
+  font-size: 1rem;
+  color: var(--muted-text);
+}
+
+.itemDesc {
+  font-family: var(--font-ui), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted-text);
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.tags {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tag {
+  font-family: var(--font-utility), monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  background-color: var(--soft-stone);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  color: var(--muted-olive);
+}
+
+.viewDetails {
+  font-family: var(--font-ui), sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--burnt-terracotta);
+  transition: opacity 0.3s ease;
+}
+
+.viewDetails:hover {
+  opacity: 0.7;
+}
+.actionButtons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.addToCartBtn {
+  background-color: var(--burnt-terracotta);
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-family: var(--font-ui), sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.addToCartBtn:hover {
+  background-color: #8c4e36;
+}

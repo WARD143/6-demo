@@ -1,0 +1,29 @@
+.main {
+  min-height: 100vh;
+  padding-top: 120px; /* Space for absolute navbar */
+  background-color: var(--warm-ivory);
+}
+
+.header {
+  padding: 4rem 5% 2rem;
+  max-width: 800px;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  color: var(--deep-espresso);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: var(--muted-text);
+  line-height: 1.6;
+}
+
+.menuSection {
+  padding: 2rem 5% 6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}

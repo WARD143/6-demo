@@ -1,0 +1,119 @@
+.main {
+  min-height: 100vh;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 2rem 5%;
+  background-color: var(--soft-stone);
+  overflow: hidden;
+}
+
+.videoWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.videoBg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw; /* 16:9 aspect ratio */
+  min-height: 100vh;
+  min-width: 177.77vh; /* 16:9 aspect ratio */
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: 0.6;
+  border: none;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(245, 240, 232, 0.95) 0%, rgba(245, 240, 232, 0.7) 50%, rgba(245, 240, 232, 0.2) 100%);
+  z-index: 1;
+}
+
+.heroContent {
+  max-width: 600px;
+  z-index: 10;
+}
+
+.metadata {
+  font-family: var(--font-utility), monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--muted-text);
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: var(--deep-espresso);
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--rich-charcoal);
+  margin-bottom: 3rem;
+  max-width: 90%;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.primaryCta {
+  background-color: var(--burnt-terracotta);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-family: var(--font-ui), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.primaryCta:hover {
+  background-color: #8c4e36;
+}
+
+.secondaryCta {
+  background: transparent;
+  color: var(--deep-espresso);
+  border: 1px solid var(--deep-espresso);
+  padding: 1rem 2rem;
+  font-family: var(--font-ui), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.secondaryCta:hover {
+  background-color: var(--deep-espresso);
+  color: var(--warm-ivory);
+}
